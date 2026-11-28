@@ -52,6 +52,7 @@ class Crash1DuckStationContext(CommonContext):
         self.memory = UnsyncedMemory(self.ram)
         self.game_found = False
         self.emulator_status = ""
+        self.slot_data: dict | None = None
 
     async def server_auth(self, password_requested: bool = False) -> None:
         if password_requested and not self.password:
@@ -61,6 +62,7 @@ class Crash1DuckStationContext(CommonContext):
 
     def on_package(self, cmd: str, args: dict) -> None:
         if cmd == "Connected":
+            self.slot_data = args.get("slot_data", None)
             self.session.reset()  # rebuilt from the new slot data
 
     def make_gui(self):
