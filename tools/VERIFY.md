@@ -183,12 +183,16 @@ off, a new seed, the **Crash Bandicoot DuckStation Client** from the Launcher (o
 
 | # | Test | Expect | Result |
 |---|---|---|---|
-| 10.1 | Client first, then DuckStation, then boot the game | `DuckStation is not running.` → `Connected to duckstation-qt-....exe` → `Waiting for Crash Bandicoot` → `Crash Bandicoot (NTSC-U) found.` | |
+| 10.1 | Client first, then DuckStation, then boot the game | `DuckStation is not running.` → `Connected to duckstation-qt-....exe` → `Waiting for Crash Bandicoot` → `Crash Bandicoot (NTSC-U) found.` | ✅ `Connected to duckstation-qt-x64-ReleaseLTCG.exe` → `Crash Bandicoot (NTSC-U) found.` (first build crashed on missing `slot_data`; fixed) |
 | 10.2 | `/duckstation` | process, pid, RAM address, game found | |
-| 10.3 | Connect, play N. Sanity Beach to the end | location checks as on BizHawk (Complete, boxes); map progress items open nodes | |
-| 10.4 | Level shuffle seed: enter a shuffled node | the shuffled level loads (the redirect lands) | |
-| 10.5 | `!getitem Extra Life` in a level, `!getitem Aku Aku Mask` on the map | as on BizHawk | |
-| 10.6 | Each trap with `!getitem` | No Lives, Upside Down, Reverse Controls, Button Swap all work (Interpreter) | |
+| 10.3 | Connect, play N. Sanity Beach to the end | location checks as on BizHawk (Complete, boxes); map progress items open nodes | ✅ Rolling Stones: 25/50/75% boxes, Tawna Bonus + Cleared, Brio Bonus (left), Complete, Reach 5 Lives |
+| 10.4 | Level shuffle seed: enter a shuffled node | the shuffled level loads (the redirect lands) | ✅ node 1 loaded Generator Room (0x05); The Lab (0x29) also entered |
+| 10.5 | `!getitem Extra Life` in a level, `!getitem Aku Aku Mask` on the map | as on BizHawk | ✅ Extra Life and Wumpa bundle applied in a level; Aku Aku Mask received |
+| 10.6 | Each trap with `!getitem` | No Lives, Upside Down, Reverse Controls, Button Swap all work (Interpreter) | ✅ all four, queued one at a time with the 5 s break (Interpreter) |
 | 10.7 | Optional: Execution Mode = Recompiler, then a control trap | expected not to work; write down what happens (nothing / partly / crash) | |
 | 10.8 | Close DuckStation mid-game, open it again, boot the game | the client reconnects by itself; nothing applied twice | |
 | 10.9 | Reset the game (System > Reset) | client waits for the game again, then carries on | |
+
+Round 10 note: entering The Lab (0x29) logged a Crash object with `plausible False` (lives 0.035, Cortex tokens
+8.4e6), so the client ignored it as designed. Check on the next pass whether The Lab's object settles later in the
+level (in-level filler there depends on it).
