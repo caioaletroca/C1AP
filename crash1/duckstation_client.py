@@ -14,7 +14,7 @@ from CommonClient import ClientCommandProcessor, CommonContext, get_base_parser,
 from .duckstation import DuckStationRam
 from .items import GAME_NAME
 from .memory import EmulatorUnavailable, UnsyncedMemory
-from .session import Session, find_serial
+from .session import Session, find_serial_offsets, serial_still_there
 
 logger = logging.getLogger("Client")
 
@@ -51,6 +51,8 @@ class Crash1DuckStationContext(CommonContext):
         self.ram = DuckStationRam()
         self.memory = UnsyncedMemory(self.ram)
         self.game_found = False
+        self.serial_offsets: list[int] = []
+        """Where the disc ID was found; checked every poll to notice a reset"""
         self.emulator_status = ""
         self.slot_data: dict | None = None
 
@@ -91,8 +93,12 @@ async def duckstation_loop(ctx: Crash1DuckStationContext) -> None:
             ram.refresh()
             if ram.ram_base != previous_base:
                 ctx.game_found = False  # a game was (re)booted
+            if ctx.game_found and not await serial_still_there(ctx.memory, ctx.serial_offsets):
+                ctx.game_found = False  # reset: RAM was wiped and the console is rebooting
+                _status(ctx, "The game was reset.")
             if not ctx.game_found:
-                if not await find_serial(ctx.memory):
+                ctx.serial_offsets = await find_serial_offsets(ctx.memory)
+                if not ctx.serial_offsets:
                     raise EmulatorUnavailable("Waiting for Crash Bandicoot (NTSC-U, SCUS-94900) in DuckStation.")
                 ctx.game_found = True
                 ctx.session.reset()

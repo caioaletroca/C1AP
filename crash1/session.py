@@ -45,16 +45,31 @@ def contains_serial(data: bytes) -> bool:
 
 async def find_serial(memory: Memory) -> bool:
     """Look for the disc ID: first at the known offsets, then a chunked scan of the first 128 KiB."""
+    return bool(await find_serial_offsets(memory))
+
+
+async def find_serial_offsets(memory: Memory) -> list[int]:
+    """Where the disc ID sits: the known offsets that hold it, else the first place a chunked scan of the first
+    128 KiB finds it. Empty if it isn't there (BIOS still booting, another game)."""
     width = max(len(marker) for marker in SERIAL_MARKERS)
     known = await memory.read([(address, width) for address in SERIAL_KNOWN_OFFSETS])
-    if any(contains_serial(block) for block in known):
-        return True
+    found = [address for address, block in zip(SERIAL_KNOWN_OFFSETS, known) if contains_serial(block)]
+    if found:
+        return found
     for start in range(0, SERIAL_SCAN_SIZE, SERIAL_SCAN_CHUNK):
         # overlap each chunk by the marker width so an ID split across two chunks is still found
         block = (await memory.read([(start, SERIAL_SCAN_CHUNK + width)]))[0]
-        if contains_serial(block):
-            return True
-    return False
+        for marker in SERIAL_MARKERS:
+            index = block.find(marker)
+            if index >= 0:
+                return [start + index]
+    return []
+
+
+async def serial_still_there(memory: Memory, offsets: list[int]) -> bool:
+    """The disc ID is still where it was found. A reset wipes RAM, so it disappears while the console reboots."""
+    width = max(len(marker) for marker in SERIAL_MARKERS)
+    return any(contains_serial(block) for block in await memory.read([(address, width) for address in offsets]))
 
 
 def filler_key(ctx: "CommonContext") -> str:

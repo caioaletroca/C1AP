@@ -102,3 +102,26 @@ class TestFindExport(unittest.TestCase):
 
     def test_missing(self) -> None:
         self.assertIsNone(self.lookup(pe_image({b"VRAM": 0x1200}), b"RAM"))
+
+
+class TestSerial(unittest.TestCase):
+    def test_found_kept_and_lost_on_reset(self) -> None:
+        from ..session import SERIAL_KNOWN_OFFSETS, find_serial_offsets, serial_still_there
+
+        class Big(FakeRam):
+            def __init__(self) -> None:
+                super().__init__()
+                self.data = bytearray(0x20000 + 0x100)
+
+        ram = Big()
+        memory = UnsyncedMemory(ram)
+        self.assertEqual(run(find_serial_offsets(memory)), [])
+        ram.data[0x1234:0x1234 + 11] = b"SCUS_949.00"  # not a known offset: found by the scan
+        self.assertEqual(run(find_serial_offsets(memory)), [0x1234])
+        for offset in SERIAL_KNOWN_OFFSETS[:2]:
+            ram.data[offset:offset + 11] = b"SCUS_949.00"
+        offsets = run(find_serial_offsets(memory))
+        self.assertEqual(offsets, list(SERIAL_KNOWN_OFFSETS[:2]))
+        self.assertTrue(run(serial_still_there(memory, offsets)))
+        ram.data[:] = bytes(len(ram.data))  # reset wipes RAM
+        self.assertFalse(run(serial_still_there(memory, offsets)))
