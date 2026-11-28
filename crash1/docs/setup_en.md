@@ -42,7 +42,8 @@ Use the Archipelago Launcher's *Options Creator* or *Generate Template Options*,
 3. In the client, connect to the server (`/connect address:port`) and enter your slot name.
 
 `/duckstation` in the client shows the connection. If DuckStation runs as administrator, run the client as
-administrator too.
+administrator too. Closing DuckStation or resetting the game is fine: the client waits and picks the game up again
+once it has booted, and items you received meanwhile are applied once.
 
 Keep the client running while you play: it handles map progress, gems, keys and level shuffle live.
 Items resync from the server every poll. Avoid loading save states in the middle of a level: a state with
