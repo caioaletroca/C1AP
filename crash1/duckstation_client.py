@@ -127,7 +127,9 @@ def launch(*args: str) -> None:
         ctx.ram.detach()
 
     import colorama
+    import Utils
 
+    Utils.init_logging("Crash1DuckStationClient", exception_logger="Client")
     parser = get_base_parser(description="Crash Bandicoot (NTSC-U) client for DuckStation.")
     parser.add_argument("--name", default=None, help="Slot name to connect as.")
     parser.add_argument("url", nargs="?", help="Archipelago connection url")
