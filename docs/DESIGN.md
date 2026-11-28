@@ -28,7 +28,8 @@ Legend: ✅ decided · 🔧 implementation detail (can change) · ❓ game fact 
 - Gating levels by clear-gem count; it needs an in-game way to show the player the requirement.
 - Traps. Done in v0.4 (`crash1/timed.py`): timed No Lives, Upside Down, Reverse Controls and Button Swap. The
   controller and camera traps redirect three `jal`s in RAM to small routines (`crash1/hook.py`), still no disc patch.
-- A DuckStation client.
+- A DuckStation client. Done in v0.5: `crash1/duckstation_client.py` runs the same `session.py` as the BizHawk
+  client, reading DuckStation's RAM through its exported `RAM` symbol (`crash1/duckstation.py`, Windows).
 - PopTracker pack.
 - PAL/NTSC-J.
 

@@ -176,3 +176,19 @@ Part B, with the client (seed `round9`: `trap_chance` 50, 30 s): `!getitem <trap
 Part B notes: the first client ran trap clocks at about a third of real time (it re-read the state from data storage
 every poll but saved it every 3 s); fixed by keeping the state in the client. After the fix: two Upside Down Traps
 ran back to back with a break, `No Lives Trap over: 5 lives back.`, and a client restart mid-trap carried on.
+
+**Round 10 (v0.5 DuckStation client).** DuckStation (Windows), `Execution Mode` = Interpreter, Rewind and Runahead
+off, a new seed, the **Crash Bandicoot DuckStation Client** from the Launcher (or
+`python -c "from worlds.crash1.duckstation_client import launch; launch()"` in ap-dev).
+
+| # | Test | Expect | Result |
+|---|---|---|---|
+| 10.1 | Client first, then DuckStation, then boot the game | `DuckStation is not running.` → `Connected to duckstation-qt-....exe` → `Waiting for Crash Bandicoot` → `Crash Bandicoot (NTSC-U) found.` | |
+| 10.2 | `/duckstation` | process, pid, RAM address, game found | |
+| 10.3 | Connect, play N. Sanity Beach to the end | location checks as on BizHawk (Complete, boxes); map progress items open nodes | |
+| 10.4 | Level shuffle seed: enter a shuffled node | the shuffled level loads (the redirect lands) | |
+| 10.5 | `!getitem Extra Life` in a level, `!getitem Aku Aku Mask` on the map | as on BizHawk | |
+| 10.6 | Each trap with `!getitem` | No Lives, Upside Down, Reverse Controls, Button Swap all work (Interpreter) | |
+| 10.7 | Optional: Execution Mode = Recompiler, then a control trap | expected not to work; write down what happens (nothing / partly / crash) | |
+| 10.8 | Close DuckStation mid-game, open it again, boot the game | the client reconnects by itself; nothing applied twice | |
+| 10.9 | Reset the game (System > Reset) | client waits for the game again, then carries on | |

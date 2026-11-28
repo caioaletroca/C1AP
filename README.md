@@ -63,7 +63,10 @@ Defeat Dr. N. Cortex (`cortex`), or defeat him while holding all 26 gems (`all_g
 What you need:
 
 - [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6.8 or newer.
-- [BizHawk](https://tasvideos.org/BizHawk/ReleaseHistory) 2.9.1 or newer, with the PSX core set to **Nymashock**.
+- An emulator, either:
+  - [BizHawk](https://tasvideos.org/BizHawk/ReleaseHistory) 2.9.1 or newer, with the PSX core set to **Nymashock**, or
+  - [DuckStation](https://www.duckstation.org/) (Windows), with `Execution Mode` set to **Interpreter** and Rewind
+    and Runahead off.
 - `crash1.apworld` from the [releases page](https://github.com/caioaletroca/C1AP/releases).
 - Your own NTSC-U disc image of Crash Bandicoot (SCUS-94900) and a PS1 BIOS. These are not provided.
 
@@ -71,11 +74,13 @@ Steps:
 
 1. Double-click `crash1.apworld` to install it, or copy it into `Archipelago/custom_worlds`.
 2. Make a YAML with the Archipelago Launcher's *Options Creator*, picking "Crash Bandicoot".
-3. After the game is generated and hosted, start a **new game** in BizHawk.
-4. Open **BizHawk Client** from the Archipelago Launcher.
-5. In BizHawk, open `Tools > Lua Console` and run `data/lua/connector_bizhawk_generic.lua` from your Archipelago
-   folder.
-6. Connect the client to the server and enter your slot name.
+3. After the game is generated and hosted, start a **new game** in your emulator.
+4. BizHawk: open **BizHawk Client** from the Archipelago Launcher, then in BizHawk open `Tools > Lua Console` and run
+   `data/lua/connector_bizhawk_generic.lua` from your Archipelago folder.
+
+   DuckStation: open **Crash Bandicoot DuckStation Client** from the Archipelago Launcher. It finds DuckStation by
+   itself.
+5. Connect the client to the server and enter your slot name.
 
 The full guides are the [setup guide](crash1/docs/setup_en.md) and the
 [game page](crash1/docs/en_Crash%20Bandicoot.md).

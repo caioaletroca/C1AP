@@ -57,6 +57,8 @@ Traps start right away and only count down while you play a level.
   - A bonus round only counts if the client saw you in its level first. Enter the level, then load the state.
   - Save states on the map, or at the start of a level, are fine.
 - NTSC-U (SCUS-94900) only.
+- DuckStation: Windows only, and the Upside Down, Reverse Controls and Button Swap traps need the Interpreter
+  execution mode.
 - Death Link only sends deaths: every time you die, the others die too. Received deaths are not applied yet.
 - Gems belong to map nodes: the end screen shows the gem of the node you entered from, but the check counts for the
   level you played.
