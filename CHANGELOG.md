@@ -1,5 +1,19 @@
 # Changelog
 
+# [0.5.0](https://github.com/caioaletroca/C1AP/compare/v0.4.0...v0.5.0) (2026-11-28)
+
+
+### Bug Fixes
+
+* DuckStation client keeps the slot data ([ac75f35](https://github.com/caioaletroca/C1AP/commit/ac75f35dead3bd3c37413bd9cb611545c2accef0))
+* DuckStation client notices a game reset ([9541b70](https://github.com/caioaletroca/C1AP/commit/9541b70aa254f8dabd4a80836e8a60c1b7b35b4d))
+* DuckStation client writes a log file like the BizHawk client ([3496f5f](https://github.com/caioaletroca/C1AP/commit/3496f5ff1ed3e98b02a7655bd18ced02cac5ccdd))
+
+
+### Features
+
+* DuckStation client ([57abde6](https://github.com/caioaletroca/C1AP/commit/57abde6c49d629fc56e63e8d0f0e0ec4b63ec869))
+
 # [0.4.0](https://github.com/caioaletroca/C1AP/compare/v0.3.0...v0.4.0) (2026-11-28)
 
 
