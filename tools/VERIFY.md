@@ -190,8 +190,8 @@ off, a new seed, the **Crash Bandicoot DuckStation Client** from the Launcher (o
 | 10.5 | `!getitem Extra Life` in a level, `!getitem Aku Aku Mask` on the map | as on BizHawk | ✅ Extra Life and Wumpa bundle applied in a level; Aku Aku Mask received |
 | 10.6 | Each trap with `!getitem` | No Lives, Upside Down, Reverse Controls, Button Swap all work (Interpreter) | ✅ all four, queued one at a time with the 5 s break (Interpreter) |
 | 10.7 | Optional: Execution Mode = Recompiler, then a control trap | expected not to work; write down what happens (nothing / partly / crash) | |
-| 10.8 | Close DuckStation mid-game, open it again, boot the game | the client reconnects by itself; nothing applied twice | |
-| 10.9 | Reset the game (System > Reset) | client waits for the game again, then carries on | |
+| 10.8 | Close DuckStation mid-game, open it again, boot the game | the client reconnects by itself; nothing applied twice | ✅ reconnected by itself; Extra Life sent while closed applied once (HUD 4) |
+| 10.9 | Reset the game (System > Reset) | client waits for the game again, then carries on | ✅ after the fix: "The game was reset." → waiting → found again 18 s later |
 
 Round 10 note: entering The Lab (0x29) logged a Crash object with `plausible False` (lives 0.035, Cortex tokens
 8.4e6), so the client ignored it as designed. Check on the next pass whether The Lab's object settles later in the
